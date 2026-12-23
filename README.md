@@ -55,6 +55,23 @@ python3 verify_candidate.py
 
 ---
 
+## Trading Indicators (Release-Synced)
+
+Native, standalone ports of the v1.02 Ensemble E and `[q10, q90]` corridor for charting platforms — no external APIs, no web requests, and lockstep-versioned with `model.__version__` (each indicator carries a fixed `MODEL_VERSION` constant checked by its parity gate on every release).
+
+| Platform | File | Highlights |
+|---|---|---|
+| **TradingView (Pine Script v6)** | [`indicators/pinescript/gigabtc_v102_indicator.pine`](indicators/pinescript/gigabtc_v102_indicator.pine) | Non-repainting multi-timeframe, 0 URLs (TradingView House Rules compliant), 2010–2017 history bridge, HUD & alerts |
+| **GoCharting (Pine v5 / Lipi)** | [`indicators/pinescript/gigabtc_v102_gocharting.pine`](indicators/pinescript/gigabtc_v102_gocharting.pine) | Direct Community Scripts / Lipi import |
+| **MetaTrader 5 (MQL5 CodeBase)** | [`indicators/mql5/GigaBTC_v102.mq5`](indicators/mql5/GigaBTC_v102.mq5) | 7 `iCustom()` EA-ready buffers, compiled C99 math parity verified (`0.0000000000%` max rel error), 0 external APIs/DLLs |
+
+Verify parity against the Python reference model (also enforced in CI via `.github/workflows/indicator-parity.yml`):
+
+```bash
+python3 indicators/pinescript/verify_parity.py
+python3 indicators/mql5/verify_parity.py
+```
+
 ## Hugging Face Hub Mirror & Dataset Access
 
 In addition to GitHub and [gigabtc.app](https://gigabtc.app/gh), **GigaBTC v1.02** is officially published on the **Hugging Face Hub** so researchers, ML pipelines, and autonomous AI agents can inspect the model card, download artifacts, and load the canonical monthly panel programmatically:
