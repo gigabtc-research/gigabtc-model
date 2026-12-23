@@ -1,0 +1,44 @@
+name: Indicator Parity
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'model/**'
+      - 'data/btc_monthly_panel.csv'
+      - 'indicators/**'
+      - '.github/workflows/indicator-parity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'model/**'
+      - 'data/btc_monthly_panel.csv'
+      - 'indicators/**'
+      - '.github/workflows/indicator-parity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indicator-parity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Check gcc
+        run: gcc --version
+      - name: Pine Script parity gate
+        run: python3 indicators/pinescript/verify_parity.py
+      - name: MQL5 parity gate
+        run: python3 indicators/mql5/verify_parity.py
