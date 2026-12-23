@@ -64,7 +64,8 @@ Native, standalone ports of the v1.02 Ensemble E and `[q10, q90]` corridor for c
 | Platform | File | Highlights |
 |---|---|---|
 | **TradingView (Pine Script v6)** | [`indicators/pinescript/gigabtc_v102_indicator.pine`](indicators/pinescript/gigabtc_v102_indicator.pine) | Non-repainting multi-timeframe, 0 URLs (TradingView House Rules compliant), 2010–2017 history bridge, HUD & alerts |
-| **GoCharting (Pine v5 / Lipi)** | [`indicators/pinescript/gigabtc_v102_gocharting.pine`](indicators/pinescript/gigabtc_v102_gocharting.pine) | Direct Community Scripts / Lipi import |
+| **GoCharting (Lipi v2)** | [`indicators/gocharting/gigabtc_v102_gocharting.lipi`](indicators/gocharting/gigabtc_v102_gocharting.lipi) | Native Lipi v2 (`//@lipi=2`) port for GoCharting Terminal V2 / Community Scripts, chart-native monthly tracking (no `request.security`), verified by its own Lipi parity gate |
+| **GoCharting (Pine v5 reference)** | [`indicators/pinescript/gigabtc_v102_gocharting.pine`](indicators/pinescript/gigabtc_v102_gocharting.pine) | Pine Script v5 reference port (GoCharting runs Lipi v2; use the Lipi v2 file above) |
 | **MetaTrader 5 (MQL5 CodeBase)** | [`indicators/mql5/GigaBTC_v102.mq5`](indicators/mql5/GigaBTC_v102.mq5) | 7 `iCustom()` EA-ready buffers, compiled C99 math parity verified (`0.0000000000%` max rel error), 0 external APIs/DLLs |
 | **QuantConnect (LEAN / Python)** | [`indicators/quantconnect/quantconnect_indicator.py`](indicators/quantconnect/quantconnect_indicator.py) | Standalone pure Python + NumPy core (`gigabtc_core.py`), `GigaBTCIndicator` + `GigaBTCDynamicDCAAlgorithm`, 0 external APIs |
 | **Freqtrade (Python `IStrategy`)** | [`indicators/quantconnect/freqtrade_strategy.py`](indicators/quantconnect/freqtrade_strategy.py) | Non-repainting `+1M` calendar shift (zero lookahead), 5-tier Dynamic DCA stake scaling & `> q90` take-profit |
@@ -75,6 +76,7 @@ Verify parity against the Python reference model (also enforced in CI via `.gith
 python3 indicators/pinescript/verify_parity.py
 python3 indicators/mql5/verify_parity.py
 python3 indicators/quantconnect/verify_parity.py
+python3 indicators/gocharting/verify_parity.py
 ```
 
 ## Hugging Face Hub Mirror & Dataset Access
