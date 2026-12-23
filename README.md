@@ -7,6 +7,7 @@
 [![Methodology Paper](https://img.shields.io/badge/paper%20%26%20PDF-gigabtc.app%2Fmethodology-black)](https://gigabtc.app/methodology/)
 [![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-gigabtc%2Fgigabtc--model-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/gigabtc/gigabtc-model)
 [![Hugging Face Dataset](https://img.shields.io/badge/HF%20Dataset-btc--monthly--panel-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset)
+[![Hugging Face Space](https://img.shields.io/badge/HF%20Space-Interactive%20Demo-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/gigabtc/gigabtc-forecast)
 [![GitHub Issues](https://img.shields.io/badge/GitHub-Issues%20%26%20PRs-24292f?logo=github)](https://github.com/gigabtc-research/gigabtc-model/issues)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -15,6 +16,7 @@
 > - **Methodology Paper & Print PDF:** [https://gigabtc.app/methodology/](https://gigabtc.app/methodology/)
 > - **Hugging Face Model Card & Community:** [https://huggingface.co/gigabtc/gigabtc-model](https://huggingface.co/gigabtc/gigabtc-model)
 > - **Hugging Face Monthly BTC Dataset:** [https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset)
+> - **Interactive Hugging Face Space (Free Demo):** [https://huggingface.co/spaces/gigabtc/gigabtc-forecast](https://huggingface.co/spaces/gigabtc/gigabtc-forecast)
 > - **Issues, Benchmarks & Pull Requests:** [GitHub Issues](https://github.com/gigabtc-research/gigabtc-model/issues) · [Pull Requests](https://github.com/gigabtc-research/gigabtc-model/pulls) · [HF Discussions](https://huggingface.co/gigabtc/gigabtc-model/discussions)
 
 ---
@@ -81,6 +83,7 @@ In addition to GitHub and [gigabtc.app](https://gigabtc.app/gh), **GigaBTC v1.02
 
 - **Model Repository (Hugging Face):** [gigabtc/gigabtc-model](https://huggingface.co/gigabtc/gigabtc-model) — Model Card, frozen `eval_results.json`, `AGENTS.md`, `llms.txt`, `verify_candidate.py`, and [Community Discussions](https://huggingface.co/gigabtc/gigabtc-model/discussions).
 - **Dataset Repository (Hugging Face):** [gigabtc/gigabtc-btc-monthly-dataset](https://huggingface.co/datasets/gigabtc/gigabtc-btc-monthly-dataset) — Standalone, versioned monthly BTC/USD panel (`CSV` & `JSON`, 198 rows, 34 columns) aligned byte-for-byte with `data/btc_monthly_panel.csv`.
+- **Interactive Static Space (Hugging Face):** [gigabtc/gigabtc-forecast](https://huggingface.co/spaces/gigabtc/gigabtc-forecast) — Zero-install interactive Plotly forecast explorer with a 34-origin walk-forward slider, Dynamic DCA zone calculator, and verified backtest diagnostics.
 
 ```python
 import pandas as pd
