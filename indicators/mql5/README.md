@@ -7,7 +7,7 @@ Native, standalone **MQL5** implementation of the **GigaBTC v1.02** walk-forward
 - **2010–2017 History Bridge (`InpBridgeHistory = true`):** Embeds the 90 pre-listing monthly BTC/USD reference closes (`2010-07` through `2017-12`) strictly prior to your broker's first completed `MN1` bar, so MT5 brokers whose BTCUSD feed starts in 2017–2020 achieve full-history v1.02 parity.
 - **EA-Ready `iCustom()` Buffers:** Exposes 7 clean `INDICATOR_DATA` plot buffers for direct algorithmic consumption in MetaTrader 5 Expert Advisors.
 
-Live dashboard & research: **[https://gigabtc.app](https://gigabtc.app)**  
+Live dashboard & research: **[https://gigabtc.app/gh](https://gigabtc.app/gh)**  
 Open-source reference repository: **[https://github.com/gigabtc-research/gigabtc-model](https://github.com/gigabtc-research/gigabtc-model)**
 
 ---
@@ -133,7 +133,7 @@ void OnDeinit(const int reason)
 > - Built-in 2010–2017 BTC/USD monthly reference bridge (`InpBridgeHistory`) for brokers with shorter crypto histories.
 > - 7 `iCustom()`-ready plot buffers for Expert Advisors, toggleable HUD info panel with 5-tier Dynamic DCA Zone classification, and optional monthly zone-cross alerts.
 >
-> Open-source research & verification suite: https://github.com/gigabtc-research/gigabtc-model | Live model: https://gigabtc.app
+> Open-source research & verification suite: https://github.com/gigabtc-research/gigabtc-model | Live model: https://gigabtc.app/gh
 
 ---
 

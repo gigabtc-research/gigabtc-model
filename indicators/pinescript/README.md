@@ -2,7 +2,7 @@
 
 Native, 100% open-source **Pine Script v6** (TradingView) and **Pine Script v5 / Lipi** (GoCharting) implementation of the **GigaBTC v1.02** walk-forward Bitcoin forecasting model — with zero external APIs, zero lookahead bias, and verified numerical parity against the official Python reference implementation.
 
-- **Live Forecasts & Dynamic DCA:** [https://gigabtc.app](https://gigabtc.app)
+- **Live Forecasts & Dynamic DCA:** [https://gigabtc.app/gh](https://gigabtc.app/gh)
 - **Open-Source Python Reference & Benchmark:** [https://github.com/gigabtc-research/gigabtc-model](https://github.com/gigabtc-research/gigabtc-model)
 - **Author:** GigaBTC Quantitative Research
 - **License:** MIT

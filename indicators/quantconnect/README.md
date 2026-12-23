@@ -7,7 +7,7 @@ Standalone, release-synced **Python + NumPy** implementation of the **GigaBTC v1
 - **2010–2017 History Bridge (`bridge_history=True`):** Embeds the 90 pre-listing reference monthly BTC/USD closes (`2010-07` through `2017-12`) prior to your exchange feed's first completed month so Binance/Coinbase feeds starting in 2017–2020 achieve full-history v1.02 parity.
 - **5-Tier Dynamic DCA Valuation Zones:** Classifies price against the causal non-parametric `[q10, q25, q75, q90]` corridor (`Deep Value`, `Accumulate`, `Fair Value`, `Elevated`, `Overheated`) with built-in stake/weight multipliers.
 
-Live dashboard & research: **[https://gigabtc.app](https://gigabtc.app)**  
+Live dashboard & research: **[https://gigabtc.app/gh](https://gigabtc.app/gh)**  
 Open-source reference repository: **[https://github.com/gigabtc-research/gigabtc-model](https://github.com/gigabtc-research/gigabtc-model)**
 
 ---
@@ -67,7 +67,7 @@ lean backtest GigaBTC_v102
 ### Publishing to the QuantConnect Strategy Library / Research Forum
 1. Run a clean multi-year backtest (`2019-01-01` to present) in QuantConnect Cloud.
 2. Click **Share -> Community Forum** (or **Research -> Publish**) and attach the completed backtest.
-3. Include the non-repainting walk-forward methodology summary, parity metrics, and reference links to `https://gigabtc.app` and `https://github.com/gigabtc-research/gigabtc-model`.
+3. Include the non-repainting walk-forward methodology summary, parity metrics, and reference links to `https://gigabtc.app/gh` and `https://github.com/gigabtc-research/gigabtc-model`.
 
 ---
 

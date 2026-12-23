@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, data-leakage flaw, or privacy issue in **GigaBTC** (`gigabtc-research/gigabtc-model`, `https://gigabtc.app`, or the associated Hugging Face repositories), please report it responsibly via email:
+If you discover a security vulnerability, data-leakage flaw, or privacy issue in **GigaBTC** (`gigabtc-research/gigabtc-model`, `https://gigabtc.app/gh`, or the associated Hugging Face repositories), please report it responsibly via email:
 
 - **Security Contact:** `research@gigabtc.app`
 - **RFC 9116 `security.txt`:** `https://gigabtc.app/.well-known/security.txt`
@@ -13,7 +13,7 @@ Please **do not** open a public GitHub issue or pull request for unpatched secur
 
 In scope:
 - `gigabtc-research/gigabtc-model` source code, evaluation harness (`benchmark.py`, `verify_candidate.py`), and published datasets.
-- `https://gigabtc.app` web application, APIs, and static assets.
+- `https://gigabtc.app/gh` web application, APIs, and static assets.
 - `gigabtc/gigabtc-model` and `gigabtc/gigabtc-btc-monthly-dataset` on Hugging Face Hub.
 
 Out of scope:
