@@ -1,6 +1,6 @@
 # GigaBTC Bitcoin Quantile Forecast Indicator (`v1.02`)
 
-Native, 100% open-source **Pine Script v6** (TradingView) and **Pine Script v5 / Lipi** (GoCharting) implementation of the **GigaBTC v1.02** walk-forward Bitcoin forecasting model — with zero external APIs, zero lookahead bias, and verified numerical parity against the official Python reference implementation.
+Native, 100% open-source **Pine Script v6** (TradingView) and **Pine Script v5** reference port for GoCharting (GoCharting Community Scripts run native Lipi v2; see [`indicators/gocharting/`](../gocharting/README.md)) implementation of the **GigaBTC v1.02** walk-forward Bitcoin forecasting model — with zero external APIs, zero lookahead bias, and verified numerical parity against the official Python reference implementation.
 
 - **Live Forecasts & Dynamic DCA:** [https://gigabtc.app/gh](https://gigabtc.app/gh)
 - **Open-Source Python Reference & Benchmark:** [https://github.com/gigabtc-research/gigabtc-model](https://github.com/gigabtc-research/gigabtc-model)
@@ -16,7 +16,7 @@ Designed to drop cleanly into `gigabtc-research/gigabtc-model/indicators/pinescr
 | File | Purpose |
 | :--- | :--- |
 | `gigabtc_v102_indicator.pine` | Production **Pine Script v6** indicator for TradingView (shaded forward fan via `linefill.new`, HUD table, alerts, `MODEL_VERSION = "v1.02"`, strictly compliant with TradingView House Rules — 0 URLs/handles). |
-| `gigabtc_v102_gocharting.pine` | **Pine Script v5 / Lipi-compatible** port for GoCharting (identical v1.02 math, scalar `request.security`, `array.new_float` syntax, no `linefill.new`). |
+| `gigabtc_v102_gocharting.pine` | **Pine Script v5** reference port for GoCharting (identical v1.02 math, scalar `request.security`, `array.new_float` syntax, no `linefill.new`). It is **not** Lipi v2 code: GoCharting runs Lipi v2, so use the native port [`indicators/gocharting/gigabtc_v102_gocharting.lipi`](../gocharting/gigabtc_v102_gocharting.lipi). |
 | `verify_parity.py` | Automated numerical parity verifier & release gate comparing the exact Pine bar-by-bar algorithm against the Python `gigabtc-model` reference. |
 | `LICENSE` | MIT License (`GigaBTC Quantitative Research`). |
 
@@ -31,11 +31,8 @@ Designed to drop cleanly into `gigabtc-research/gigabtc-model/indicators/pinescr
 4. Click **Add to chart** (or **Save**).
 5. Optional: Configure **Walk-Forward Evaluation Horizon (1–24M)**, **Forward Forecast Fan (1–24M)**, **Component A / B** overlays, **HUD Position**, and **Alerts** (Deep Value `< q10`, Fair Value `q50`, Overheated `> q90`) in the indicator settings.
 
-### GoCharting (Pine Script v5 / Lipi Import)
-1. Open a BTC/USD chart on GoCharting (enable **Log Scale**).
-2. Open **Indicators → Community Scripts / Pine Script Editor** (Lipi importer).
-3. Copy and paste the contents of `gigabtc_v102_gocharting.pine`.
-4. Compile and apply to the chart.
+### GoCharting (native Lipi v2)
+GoCharting Community Scripts execute **Lipi v2**, which is not source-compatible with Pine Script v5. For GoCharting, use the native Lipi v2 port [`indicators/gocharting/gigabtc_v102_gocharting.lipi`](../gocharting/gigabtc_v102_gocharting.lipi) and follow [`indicators/gocharting/README.md`](../gocharting/README.md) (Lipi Editor in GoCharting Terminal V2). `gigabtc_v102_gocharting.pine` remains the Pine Script v5 reference.
 
 ---
 
@@ -103,7 +100,7 @@ All GigaBTC trading indicators are versioned in lockstep with `gigabtc-research/
 1. **Bump Version Constant:** Update `MODEL_VERSION = "vX.YY"`, `title`, `shorttitle`, and alert messages in both `gigabtc_v102_indicator.pine` and `gigabtc_v102_gocharting.pine` (or rename files if adopting a new major/minor filename convention).
 2. **Sync Parameters & Formulas:** Port any updated constants (e.g. `i_g4Floor`, `OSC_TAU`, `HAL` schedule, or component equations) from `model/component_a.py`, `model/component_b.py`, and `model/corridor.py` into both `.pine` files and `verify_parity.py`.
 3. **Run Release Gate:** Execute `python3 indicators/pinescript/verify_parity.py` from the repo root (or CI workflow). Confirm exit code `0`, `< 1e-8` pure algorithm parity, `MODEL_VERSION == model.__version__`, and **0 House Rules violations**.
-4. **Tag & Publish:** Commit the updated `indicators/pinescript/` files in the same `gigabtc-model` GitHub Release PR/tag, then copy-paste the updated `.pine` scripts to TradingView (Update Published Script) and GoCharting Community Scripts.
+4. **Tag & Publish:** Commit the updated `indicators/pinescript/` files in the same `gigabtc-model` GitHub Release PR/tag, then copy-paste the updated TradingView `.pine` script to TradingView (Update Published Script). For GoCharting, update the native Lipi v2 port in [`indicators/gocharting/`](../gocharting/README.md) and publish that.
 
 ---
 
